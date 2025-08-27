@@ -22,14 +22,13 @@ public class UserService {
                 log.warn("El usuario ya existe: {}", user.getEmail());
                 return Mono.<User>error(new UserAlreadyExistsException("El correo electrónico ya está registrado"));
             })
-            .switchIfEmpty(usersRepository.save(user))
-                .cast(User.class)
-                .doOnNext(saved -> log.info("Usuario registrado exitosamente: {}", saved.getEmail()));
+            .switchIfEmpty(usersRepository.save(user)
+                .doOnSuccess(saved -> log.info("Usuario registrado exitosamente: {}", saved.getEmail()))
+            );
     }
 
     public Flux<User> getAllUsers() {
         log.info("Petición GET /api/v1/usuarios recibida");
-        return usersRepository.findAll()
-                .doOnComplete(() -> log.info("Todos los usuarios fueron enviados al cliente"));
+        return usersRepository.findAll().doOnComplete(() -> log.info("Todos los usuarios fueron enviados al cliente"));
     }
 }

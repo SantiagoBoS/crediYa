@@ -7,6 +7,7 @@ import com.crediya.users.infrastructures.entity.UserEntity;
 
 public class UserMapper {
 
+    //Para crear el usuario
     public static User toDomain(UserRequestDTO dto) {
         return new User(
             null,
@@ -20,6 +21,7 @@ public class UserMapper {
         );
     }
 
+    //Pasa de UserEntity (DB) a un objeto de tipo User
     public static User toDomain(UserEntity entity) {
         return new User(
             entity.getId(),
@@ -33,6 +35,7 @@ public class UserMapper {
         );
     }
 
+    //Pasa de objeto de tipo User a un UserEntity (DB)
     public static UserEntity toEntity(User user) {
         UserEntity entity = new UserEntity();
         entity.setId(user.getId());
@@ -46,6 +49,7 @@ public class UserMapper {
         return entity;
     }
 
+    //Con el fin de validar el objeto de salida DTO
     public static UserResponseDTO toDTO(User user) {
         return new UserResponseDTO(
             user.getId(),
